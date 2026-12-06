@@ -1,3 +1,122 @@
+## 2026-11-28
+
+* recover non-internal profiles (5cf1722f)
+* temperature graph fixups (9bf72b42)
+
+## 2026-11-27
+
+* missing headers, typos (4e63b6a4)
+* mark new profiles as non-internals (d5064f7e)
+
+## 2026-11-26
+
+* typos (da2083a9)
+* h60i rgb pro xt (e9f543f8)
+
+## 2026-11-25
+
+* Merge pull request #602 from trollingmemz-jpg/fix/multi-dimm-openrgb (5d6a8df1)
+* Fix duplicate OpenRGB controller serials for multiple DIMMs (278f52ce)
+
+## 2026-11-23
+
+* Merge pull request #597 from fredericnoel/add-k70lux-fr-layout (160ca931)
+* text macro changes (e90ad40c)
+
+## 2026-11-22
+
+* Fix French K70 LUX layout geometry and update to version 2 (5e255173)
+* Add French AZERTY layout for Corsair K70 LUX (cae24525)
+
+## 2026-11-21
+
+* sabre v3 pro purevector (aa84b9a5)
+* changelog (7fce4873)
+* fixups (c7d0a593)
+* Merge pull request #595 from ThatsR4d/feat/temperature-sources-api (5638a7e7)
+
+## 2026-11-20
+
+* api: add GET /api/temperatureSources (45b1df86)
+* Merge pull request #592 from ThatsR4d/fix/scheduler-route (ac77c59a)
+* Merge pull request #591 from ThatsR4d/fix/cc-led-mode (43598e01)
+* Merge pull request #590 from ThatsR4d/fix/cc-rgb-bulk (83947544)
+* Merge pull request #589 from ThatsR4d/fix/rgb-override-speed (f664c927)
+* allow channel 0 in profiles https://github.com/jurkovic-nikola/OpenLinkHub/issues/588 (372feafb)
+* block internal profiles https://github.com/jurkovic-nikola/OpenLinkHub/issues/587 (a7ccf334)
+
+## 2026-11-18
+
+* server: remove the /scheduler route (2c26d837)
+* cc: drop the "led" RGB mode (c2ee3113)
+* cc: add UpdateRgbProfileBulk (37b6721e)
+* rgb override: accept speeds up to 10 (51447794)
+
+## 2026-11-14
+
+* changelog (4b59c5a2)
+
+## 2026-11-09
+
+* Merge pull request #580 from Worrieddinosaur/feat/numlock-key (3048db0b)
+* inputmanager: add Num Lock key (09976d41)
+
+## 2026-11-07
+
+* revert this for now (6fc84cba)
+* battery changes (7a07d52f)
+* cluster should be available via api (7c3a5204)
+* battery changes (eaa4e9dc)
+* sabre v2 pro cf https://github.com/jurkovic-nikola/OpenLinkHub/issues/579 (76e6b3f2)
+
+## 2026-11-06
+
+* Merge pull request #578 from Marukooh/nvidia-float-temperature (1efa8b62)
+* nvidia: accept decimal GPU temperature from nvidia-smi (e91e51bb)
+* fixup (6e5a4e7f)
+* Merge pull request #575 from D3LZ-D3LZ-D3LZ/pr/lnpro-temperature-smoothing (97c02138)
+* Merge pull request #574 from D3LZ-D3LZ-D3LZ/pr/lnpro-hardware-off (f3979a93)
+* Merge pull request #573 from D3LZ-D3LZ-D3LZ/pr/lnpro-custom-led-count (f2ecd11a)
+* lnpro: keep temperature smoothing state across frames (8ee64e8f)
+* lnpro: add Off hardware lights mode (021576f2)
+* lnpro: custom external device with configurable LED count (57424fee)
+
+## 2026-11-05
+
+* fixup (1a8765bd)
+* return list of compatible sensors in api (4641cfbc)
+* Merge pull request #572 from D3LZ-D3LZ-D3LZ/pr/memory-i2c-symlink (46d8c227)
+* Merge pull request #571 from D3LZ-D3LZ-D3LZ/pr/lnpro-usage-page (2c483881)
+* memory: resolve i2c device symlinks (52ca5885)
+* lnpro: match Lighting Node Pro by HID usage page (dd39c9b1)
+
+## 2026-11-04
+
+* init map (67144e43)
+* macro loop https://github.com/jurkovic-nikola/OpenLinkHub/issues/570 (8c24893a)
+* dont error out on dongles via api (3123f52d)
+
+## 2026-11-03
+
+* nexus constructor (1b88268c)
+* little bugger (8cf266d2)
+* strafe key changes (8ca8a815)
+* docs update (2a98f023)
+* strafe rgb https://github.com/jurkovic-nikola/OpenLinkHub/issues/556 (a07a7c3b)
+
+## 2026-11-02
+
+* readme update (1585563a)
+* Merge pull request #565 from PareAttila/main (480f18ce)
+* js fixup (d6ae7154)
+* readme update (3dade3eb)
+* application integration, global profiles (e0b74336)
+
+## 2026-11-01
+
+*    headsetdongle: add PID 2628 (0x0A44) to paired device discovery (e091e16c)
+* changelog (a08204cf)
+
 ## 2026-10-31
 
 * media player translation (0fa37bf1)
