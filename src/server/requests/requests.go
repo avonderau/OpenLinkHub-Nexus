@@ -151,6 +151,8 @@ type Payload struct {
 	MacroValue                    uint16                `json:"macroValue"`
 	MacroDelay                    uint16                `json:"macroDelay"`
 	MacroText                     string                `json:"macroText"`
+	MacroTextDelayMs              int                   `json:"textDelayMs"`
+	MacroTextDelayJitterMs        int                   `json:"textDelayJitterMs"`
 	LedProfile                    led.Device            `json:"ledProfile"`
 	Points                        []temperatures.Point  `json:"points"`
 	UpdateType                    uint8                 `json:"updateType"`
@@ -244,7 +246,8 @@ func ProcessDeleteTemperatureProfile(r *http.Request) *Payload {
 		}
 	}
 
-	if pf := temperatures.GetTemperatureProfile(profile); pf == nil {
+	pf := temperatures.GetTemperatureProfile(profile)
+	if pf == nil || pf.Internal {
 		return &Payload{
 			Message: language.GetValue("txtNonExistingSpeedProfile"),
 			Code:    http.StatusOK,
@@ -290,6 +293,15 @@ func ProcessUpdateTemperatureProfile(r *http.Request) *Payload {
 			Code:    http.StatusOK,
 			Status:  0,
 		}
+	}
+
+	pf := temperatures.GetTemperatureProfile(profile)
+	if pf == nil {
+		return &Payload{Message: language.GetValue("txtNonExistingSpeedProfile"), Code: http.StatusOK, Status: 0}
+	}
+
+	if pf.Internal {
+		return &Payload{Message: language.GetValue("txtNonExistingSpeedProfile"), Code: http.StatusOK, Status: 0}
 	}
 
 	if update := temperatures.UpdateTemperatureProfile(profile, data); update > 0 {
@@ -341,6 +353,10 @@ func ProcessUpdateTemperatureProfileGraph(r *http.Request) *Payload {
 
 	pf := temperatures.GetTemperatureProfile(profile)
 	if pf == nil {
+		return &Payload{Message: language.GetValue("txtNonExistingSpeedProfile"), Code: http.StatusOK, Status: 0}
+	}
+
+	if pf.Internal {
 		return &Payload{Message: language.GetValue("txtNonExistingSpeedProfile"), Code: http.StatusOK, Status: 0}
 	}
 
@@ -526,7 +542,7 @@ func ProcessNewTemperatureProfile(r *http.Request) *Payload {
 		}
 	} else {
 		return &Payload{
-			Message: language.GetValue("txtSpeedProfileExists"),
+			Message: language.GetValue("txtTemperatureProfileSaveError"),
 			Code:    http.StatusOK,
 			Status:  0,
 		}
@@ -845,7 +861,7 @@ func ProcessSaveNexusScreen(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToChangeLcdProfile"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessDeleteNexusScreen deletes a custom layout and selects it on the device.
+// ProcessDeleteNexusScreen deletes a custom layout from the device.
 func ProcessDeleteNexusScreen(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -870,7 +886,7 @@ func ProcessDeleteNexusScreen(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToChangeLcdProfile"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessLcdProfileChange will process POST request from a client for LCD mode change
+// ProcessLcdProfileChange processes a POST request for an LCD profile change
 func ProcessLcdProfileChange(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -1157,7 +1173,7 @@ func ProcessLcdProfileUpdate(r *http.Request) *Payload {
 		}
 
 		margin := req.Margin
-		if margin < 10 || thickness > 50 {
+		if margin < 10 || margin > 50 {
 			return &Payload{Message: language.GetValue("txtInvalidMarginValue"), Code: http.StatusOK, Status: 0}
 		}
 
@@ -2704,7 +2720,7 @@ func ProcessBrightnessChange(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToChangeBrightness"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessBrightnessChangeGradual will process POST request from a client for device brightness change via defined number from 0-100
+// ProcessBrightnessChangeGradual will process POST request from a client for device brightness change using a value from 0-100
 func ProcessBrightnessChangeGradual(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -2750,7 +2766,7 @@ func ProcessBrightnessChangeGradual(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToChangeBrightness"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessContrastChangeGradual will process POST request from a client for device contrast change via defined number from 0-100
+// ProcessContrastChangeGradual will process POST request from a client for device contrast change using a value from 0-100
 func ProcessContrastChangeGradual(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -3740,7 +3756,7 @@ func ProcessAudioSettingsChange(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToUpdateVirtualAudio"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessAudioOutputDeviceChange will process POST request from a client for virtual audio settings change
+// ProcessAudioOutputDeviceChange processes a POST request to change the virtual audio output device
 func ProcessAudioOutputDeviceChange(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -3988,7 +4004,7 @@ func ProcessMouseZoneColorsSave(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToSaveMouseColors"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessMouseDpiColorsSave will process a POST request from a client for mouse dpi colors save
+// ProcessMouseDpiColorsSave will process a POST request from a client for mouse DPI colors save
 func ProcessMouseDpiColorsSave(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -4189,6 +4205,8 @@ func ProcessUpdateMacroValue(r *http.Request) *Payload {
 		MousePositionX:        req.MousePositionX,
 		MousePositionY:        req.MousePositionY,
 		MousePositionAbsolute: req.MousePositionAbsolute,
+		TextDelayMs:           req.MacroTextDelayMs,
+		TextDelayJitterMs:     req.MacroTextDelayJitterMs,
 	}
 
 	res := macro.UpdateMacroValue(req.MacroId, req.MacroIndex, macroAction)
@@ -4382,6 +4400,8 @@ func ProcessNewMacroProfileValue(r *http.Request) *Payload {
 	macroValue := req.MacroValue
 	macroDelay := req.MacroDelay
 	macroText := req.MacroText
+	textDelayMs := req.MacroTextDelayMs
+	textDelayJitterMs := req.MacroTextDelayJitterMs
 
 	if macroId < 0 {
 		return &Payload{
@@ -4431,6 +4451,22 @@ func ProcessNewMacroProfileValue(r *http.Request) *Payload {
 		}
 	}
 
+	if macroType == 6 && (textDelayMs < 10 || textDelayMs > 1000) {
+		return &Payload{
+			Message: language.GetValue("txtInvalidTypingDelay"),
+			Code:    http.StatusOK,
+			Status:  0,
+		}
+	}
+
+	if macroType == 6 && (textDelayJitterMs < 0 || textDelayJitterMs > 500) {
+		return &Payload{
+			Message: language.GetValue("txtInvalidJitterDelay"),
+			Code:    http.StatusOK,
+			Status:  0,
+		}
+	}
+
 	if macroType == 20 {
 		mousePositionX = req.MousePositionX
 		mousePositionY = req.MousePositionY
@@ -4462,6 +4498,8 @@ func ProcessNewMacroProfileValue(r *http.Request) *Payload {
 		MousePositionX:        mousePositionX,
 		MousePositionY:        mousePositionY,
 		MousePositionAbsolute: mousePositionAbsolute,
+		TextDelayMs:           textDelayMs,
+		TextDelayJitterMs:     textDelayJitterMs,
 	}
 
 	res := macro.NewMacroProfileValue(macroId, macroAction)
@@ -4963,7 +5001,7 @@ func ProcessSetRgbOverride(r *http.Request) *Payload {
 		return &Payload{Message: language.GetValue("txtNonExistingChannelId"), Code: http.StatusOK, Status: 0}
 	}
 
-	if req.Speed < 0 || req.Speed > 2 {
+	if req.Speed < 0 || req.Speed > 10 {
 		return &Payload{Message: language.GetValue("txtInvalidSpeedValue"), Code: http.StatusOK, Status: 0}
 	}
 
@@ -5880,7 +5918,7 @@ func ProcessUpdateDeviceEqualizer(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtUnableToUpdateEqualizer"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessUpdateDisplayData will process update of macro profile value
+// ProcessUpdateDisplayData processes an update to display data
 func ProcessUpdateDisplayData(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -5948,7 +5986,7 @@ func ProcessSetAllDevicesColor(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtDeviceRgbProfileChanged"), Code: http.StatusOK, Status: 1}
 }
 
-// ProcessGetXeneonWidget will process POST request from a client to get xeneon widget data
+// ProcessGetXeneonWidget will process POST request from a client to get XENEON widget data
 func ProcessGetXeneonWidget(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -6028,7 +6066,7 @@ func ProcessSetXeneonWidgetArea(r *http.Request) *Payload {
 	return &Payload{Message: language.GetValue("txtInvalidWidget"), Code: http.StatusOK, Status: 0}
 }
 
-// ProcessSaveXeneonWidget will process POST request from a client to save xeneon widget data
+// ProcessSaveXeneonWidget will process POST request from a client to save XENEON widget data
 func ProcessSaveXeneonWidget(r *http.Request) *Payload {
 	req := &Payload{}
 	err := json.NewDecoder(r.Body).Decode(&req)

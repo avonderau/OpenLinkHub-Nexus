@@ -226,7 +226,7 @@ func getBatteryStats(w http.ResponseWriter, _ *http.Request) {
 	resp.Send(w)
 }
 
-// getDeviceMetrics will return a list device metrics in prometheus format
+// getDeviceMetrics will return a list of device metrics in prometheus format
 func getDeviceMetrics(w http.ResponseWriter, r *http.Request) {
 	devices.UpdateDeviceMetrics()
 	metrics.Handler(w, r)
@@ -270,7 +270,7 @@ func getDevices(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// getDevices returns response on /devices
+// getDeviceProfiles returns response on /devices
 func getDeviceProfiles(w http.ResponseWriter, r *http.Request) {
 	deviceId, valid := getVar("/api/device/profiles/", r)
 	if !valid {
@@ -408,7 +408,7 @@ func getKeyName(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// getTemperatures returns response on /temperatures
+// getTemperature returns response on /temperatures
 func getTemperature(w http.ResponseWriter, r *http.Request) {
 	resp := &Response{}
 	profile, valid := getVar("/api/temperatures/", r)
@@ -436,7 +436,7 @@ func getTemperature(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// getTemperatureGraph returns response on for temperature graph
+// getTemperatureGraph returns response for temperature graph
 func getTemperatureGraph(w http.ResponseWriter, r *http.Request) {
 	resp := &Response{}
 	profile, valid := getVar("/api/temperatures/graph/", r)
@@ -470,6 +470,23 @@ func getTemperatureSensors(w http.ResponseWriter, _ *http.Request) {
 		Code:   http.StatusOK,
 		Status: 1,
 		Data:   temperatures.GetSupportedTemperatureSensors(),
+	}
+	resp.Send(w)
+}
+
+// getTemperatureSources returns the sensors a new temperature profile can follow, and the profile mode
+func getTemperatureSources(w http.ResponseWriter, _ *http.Request) {
+	info := systeminfo.GetInfo()
+	resp := &Response{
+		Code:   http.StatusOK,
+		Status: 1,
+		Data: map[string]interface{}{
+			"graphProfiles": config.GetConfig().GraphProfiles,
+			"probes":        devices.GetTemperatureProbes(),
+			"hwmon":         temperatures.GetExternalHwMonSensors(),
+			"storage":       info.Storage,
+			"gpus":          info.GPU,
+		},
 	}
 	resp.Send(w)
 }
@@ -571,7 +588,7 @@ func getColorData(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// getPositionData returns device positions data
+// getPositionData returns device position data
 func getPositionData(w http.ResponseWriter, r *http.Request) {
 	resp := &Response{}
 	deviceId, valid := getVar("/api/position/", r)
@@ -643,7 +660,7 @@ func getMediaKeys(w http.ResponseWriter, _ *http.Request) {
 	resp.Send(w)
 }
 
-// getMediaKeys will return a map of non-media keys
+// getInputKeys will return a map of non-media keys
 func getInputKeys(w http.ResponseWriter, _ *http.Request) {
 	resp := &Response{
 		Code:   http.StatusOK,
@@ -653,7 +670,7 @@ func getInputKeys(w http.ResponseWriter, _ *http.Request) {
 	resp.Send(w)
 }
 
-// getControllerKeys will return a map of non-media keys
+// getControllerKeys will return a map of controller keys
 func getControllerKeys(w http.ResponseWriter, _ *http.Request) {
 	resp := &Response{
 		Code:   http.StatusOK,
@@ -974,7 +991,7 @@ func mediaPlaybackControl(w http.ResponseWriter, r *http.Request) {
 			inputmanager.InputControlKeyboard(inputmanager.MediaStop, false)
 			break
 		case "play":
-			inputmanager.InputControlKeyboard(inputmanager.MediaPrev, false)
+			inputmanager.InputControlKeyboard(inputmanager.MediaPlayPause, false)
 			break
 		case "next":
 			inputmanager.InputControlKeyboard(inputmanager.MediaNext, false)
@@ -1106,7 +1123,7 @@ func setDeviceLcd(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// deleteNexusScreen handles saving of NEXUS screens
+// saveNexusScreen handles saving of NEXUS screens
 func saveNexusScreen(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessSaveNexusScreen(r)
 	resp := &Response{
@@ -1370,7 +1387,7 @@ func setLinkAdapterBulkColor(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// getRgbOverride return RGB override for given device
+// getRgbOverride returns RGB override for given device
 func getRgbOverride(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessGetRgbOverride(r)
 	resp := &Response{
@@ -1392,7 +1409,7 @@ func setRgbOverride(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// getTimewarp return RGB timewarp for given device
+// getRgbTimewarp returns RGB timewarp for given device
 func getRgbTimewarp(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessGetRgbTimewarp(r)
 	resp := &Response{
@@ -1403,7 +1420,7 @@ func getRgbTimewarp(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// getXeneonWidget return xeneon widget
+// getXeneonWidget returns xeneon widget
 func getXeneonWidget(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessGetXeneonWidget(r)
 	resp := &Response{
@@ -1871,7 +1888,7 @@ func changeRippleControl(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// changeMotionSync handles device ripple control mode
+// changeMotionSync handles device motion sync control mode
 func changeMotionSync(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessChangeMotionSync(r)
 	resp := &Response{
@@ -1915,7 +1932,7 @@ func changeKeyAssignment(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// changeKeyActuation handles device key assignment update
+// changeKeyActuation handles device key actuation update
 func changeKeyActuation(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessChangeKeyActuation(r)
 	resp := &Response{
@@ -1970,7 +1987,7 @@ func changeSidetoneValue(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// changeHeadsetWheelOption handles headset wheel option value
+// changeWheelOption handles headset wheel option value
 func changeWheelOption(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessUpdateWheelOption(r)
 	resp := &Response{
@@ -2280,7 +2297,7 @@ func deleteDeviceGradientColor(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// setCommanderDuoOverride handles deletion of gradient color
+// setCommanderDuoOverride handles setting commander duo override
 func setCommanderDuoOverride(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessCommanderDuoOverride(r)
 	resp := &Response{
@@ -2313,7 +2330,7 @@ func updateDisplayData(w http.ResponseWriter, r *http.Request) {
 	resp.Send(w)
 }
 
-// getHardwareLights return supported device hardware lights
+// getHardwareLights returns supported device hardware lights
 func getHardwareLights(w http.ResponseWriter, r *http.Request) {
 	request := requests.ProcessGetHardwareLights(r)
 	resp := &Response{
@@ -2555,34 +2572,6 @@ func uiTemperatureGraphOverview(w http.ResponseWriter, _ *http.Request) {
 	}
 }
 
-// uiSchedulerOverview handles overview of scheduler settings
-func uiSchedulerOverview(w http.ResponseWriter, _ *http.Request) {
-	web := templates.Web{}
-	web.Title = dashboard.GetDashboard().PageTitle
-	web.Devices = devices.GetDevices()
-	web.Scheduler = scheduler.GetScheduler()
-	web.BuildInfo = version.GetBuildInfo()
-	web.SystemInfo = systeminfo.GetInfo()
-	web.Dashboard = dashboard.GetDashboard()
-	web.CpuTemp = dashboard.GetDashboard().TemperatureToString(temperatures.GetCpuTemperature())
-	web.GpuTemp = dashboard.GetDashboard().TemperatureToString(temperatures.GetGpuTemperature())
-	web.Page = "scheduler"
-	t := templates.GetTemplate()
-
-	for header := range headers {
-		w.Header().Set(headers[header].Key, headers[header].Value)
-	}
-
-	err := t.ExecuteTemplate(w, "scheduler.html", web)
-	if err != nil {
-		resp := &Response{
-			Code:    http.StatusInternalServerError,
-			Message: language.GetValue("txtUnableToServeWebContent"),
-		}
-		resp.Send(w)
-	}
-}
-
 // uiRgbEditor handles overview of RGB profiles
 func uiRgbEditor(w http.ResponseWriter, _ *http.Request) {
 	web := templates.Web{}
@@ -2642,7 +2631,7 @@ func uiRgbCluster(w http.ResponseWriter, _ *http.Request) {
 	}
 }
 
-// uiColorOverview handles overview or RGB profiles
+// uiColorOverview handles overview of RGB profiles
 func uiColorOverview(w http.ResponseWriter, _ *http.Request) {
 	web := templates.Web{}
 	web.Title = dashboard.GetDashboard().PageTitle
@@ -3039,6 +3028,7 @@ func setRoutes() http.Handler {
 	handleFunc(r, "/api/temperatures/", http.MethodGet, getTemperature)
 	handleFunc(r, "/api/temperatures/graph/", http.MethodGet, getTemperatureGraph)
 	handleFunc(r, "/api/temperatures/sensors/", http.MethodGet, getTemperatureSensors)
+	handleFunc(r, "/api/temperatureSources", http.MethodGet, getTemperatureSources)
 	handleFunc(r, "/api/input/media", http.MethodGet, getMediaKeys)
 	handleFunc(r, "/api/input/keyboard", http.MethodGet, getInputKeys)
 	handleFunc(r, "/api/input/mouse", http.MethodGet, getMouseButtons)
@@ -3220,7 +3210,6 @@ func setRoutes() http.Handler {
 		handleFunc(r, "/temperature", http.MethodGet, uiTemperatureOverview)
 		handleFunc(r, "/temperatureGraphs", http.MethodGet, uiTemperatureGraphOverview)
 		handleFunc(r, "/color", http.MethodGet, uiColorOverview)
-		handleFunc(r, "/scheduler", http.MethodGet, uiSchedulerOverview)
 		handleFunc(r, "/rgb", http.MethodGet, uiRgbEditor)
 		handleFunc(r, "/rgbCluster", http.MethodGet, uiRgbCluster)
 		handleFunc(r, "/macros", http.MethodGet, uiMacrosOverview)

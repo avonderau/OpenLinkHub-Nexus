@@ -103,7 +103,7 @@ func runSavedMacro(ctx context.Context, m macro.Macro) bool {
 						inputmanager.InputControlMouse(action.ActionCommand)
 					}
 				case 6:
-					inputmanager.InputControlKeyboardText(action.ActionText)
+					inputmanager.InputControlKeyboardText(action)
 				case 20:
 					if action.MousePositionAbsolute {
 						inputmanager.InputControlMoveAbsolute(int32(action.MousePositionX), int32(action.MousePositionY))
