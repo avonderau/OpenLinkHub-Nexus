@@ -50,6 +50,7 @@ type Configuration struct {
 	MemoryRegisterOverride    []byte   `json:"memoryRegisterOverride"`
 	AppMonitor                bool     `json:"appMonitor"`
 	EnableBatteryIntegration  bool     `json:"enableBatteryIntegration"`
+	EnableHwmon               bool     `json:"enableHwmon"`
 }
 
 var (
@@ -80,6 +81,7 @@ var (
 		"memoryRegisterOverride":    make([]byte, 0),
 		"appMonitor":                false,
 		"enableBatteryIntegration":  false,
+		"enableHwmon":               false,
 	}
 	systemService = true
 )
@@ -211,6 +213,7 @@ func upgradeFile(cfg string) {
 			MemoryRegisterOverride:    make([]byte, 0),
 			AppMonitor:                false,
 			EnableBatteryIntegration:  false,
+			EnableHwmon:               false,
 		}
 		saveConfigSettings(value)
 	} else {

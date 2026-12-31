@@ -29,6 +29,8 @@ import (
 	"OpenLinkHub/src/devices/harpoonWU"
 	"OpenLinkHub/src/devices/harpoonrgbpro"
 	"OpenLinkHub/src/devices/headsetdongle"
+	"OpenLinkHub/src/devices/hs55dongle"
+	"OpenLinkHub/src/devices/hs80maxV2dongle"
 	"OpenLinkHub/src/devices/hs80maxdongle"
 	"OpenLinkHub/src/devices/hs80rgb"
 	"OpenLinkHub/src/devices/hs80rgbWU"
@@ -63,6 +65,7 @@ import (
 	"OpenLinkHub/src/devices/k70pmWU"
 	"OpenLinkHub/src/devices/k70pro"
 	"OpenLinkHub/src/devices/k70protkl"
+	"OpenLinkHub/src/devices/k70rgb"
 	"OpenLinkHub/src/devices/k70rgbRF"
 	"OpenLinkHub/src/devices/k70rgbtklcs"
 	"OpenLinkHub/src/devices/k95"
@@ -870,6 +873,7 @@ var deviceRegisterMap = map[uint16]Product{
 	6966:  {1, 0, "K70 LUX", k70lux.Init, nil},                             // K70 LUX
 	6963:  {1, 0, "K70 LUX RGB", k70luxrgb.Init, nil},                      // K70 LUX RGB
 	6968:  {1, 0, "K70 RGB RAPIDFIRE", k70rgbRF.Init, nil},                 // K70 RGB RAPIDFIRE
+	6931:  {1, 0, "K70 RGB", k70rgb.Init, nil},                             // K70 RGB
 	6985:  {1, 0, "K70 RGB MK2", k70mk2.Init, nil},                         // K70 RGB MK2
 	6997:  {1, 0, "K70 RGB MK2", k70mk2.Init, nil},                         // K70 RGB MK2
 	7019:  {1, 0, "K70 RGB MK2", k70mk2.Init, nil},                         // K70 RGB MK2
@@ -942,6 +946,7 @@ var deviceRegisterMap = map[uint16]Product{
 	2625:  {3, 0, "VIRTUOSO", virtuosoWU.Init, nil},                        // VIRTUOSO USB Gaming Headset
 	2696:  {3, 0, "HS80 RGB USB", hs80rgb.Init, nil},                       // HS80 RGB USB Gaming Headset
 	2665:  {3, 0, "HS80 RGB WIRELESS", hs80rgbWU.Init, nil},                // HS80 RGB WIRELESS Gaming Headset
+	2703:  {3, 0, "HS55 WIRELESS", nil, hs55dongle.Init},                   // CORSAIR HS55 Wireless Gaming Receiver
 	7132:  {1, 0, "SLIPSTREAM WIRELESS", nil, slipstream.Init},             // SLIPSTREAM WIRELESS USB Receiver
 	7039:  {1, 0, "SLIPSTREAM WIRELESS", nil, slipstream.Init},             // CORSAIR DARK CORE RGB PRO SE Gaming Dongle
 	7078:  {1, 0, "SLIPSTREAM WIRELESS", nil, slipstream.Init},             // SLIPSTREAM WIRELESS USB Receiver
@@ -958,6 +963,7 @@ var deviceRegisterMap = map[uint16]Product{
 	2711:  {4, 0, "HS80 MAX WIRELESS", nil, hs80maxdongle.Init},            // HS80 MAX WIRELESS
 	10767: {4, 0, "HS80 MAX WIRELESS", nil, hs80maxdongle.Init},            // HS80 MAX WIRELESS
 	10764: {3, 0, "HS80 MAX WIRELESS", nil, hs80maxdongle.Init},            // HS80 MAX WIRELESS for XBOX Gaming Receiver
+	10778: {3, 0, "HS80 MAX V2 WIRELESS", nil, hs80maxV2dongle.Init},       // HS80 v2 MAX WIRELESS Gaming Receiver
 	6993:  {1, 0, "DARK CORE RGB SE", nil, darkcorergbsesongle.Init},       // DARK CORE RGB SE Wireless USB Receiver
 	2660:  {3, 0, "HEADSET DONGLE", nil, headsetdongle.Init},               // Headset dongle
 	2667:  {3, 0, "HEADSET DONGLE", nil, headsetdongle.Init},               // Headset dongle
