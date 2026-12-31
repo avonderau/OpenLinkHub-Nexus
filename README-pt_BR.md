@@ -22,7 +22,7 @@ Gerencie iluminação RGB, velocidades de ventiladores, métricas do sistema, be
 - [Integração OpenRGB](openrgb/README.md)
 - [XENEON EDGE KDE](docs/xeneon-edge-kde.md)
 - [Integração de bateria](docs/battery-uhid.md)
-
+- [Integração com uhwmon](docs/uhwmon.md)
 ![Interface Web](https://github.com/jurkovic-nikola/OpenLinkHub/blob/main/static/img/ui.png?raw=true)
 
 ## Informações
@@ -174,7 +174,9 @@ xdg-open http://127.0.0.1:27003
   "enableGamepad": true,
   "enableMotherboard": false,
   "motherboardBiosOnExit": false,
-  "appMonitor": false
+  "appMonitor": false,
+  "enableBatteryIntegration": false,
+  "enableHwmon": false
 }
 ```
 - listenPort: Porta do servidor HTTP.
@@ -211,6 +213,8 @@ xdg-open http://127.0.0.1:27003
 - enableMotherboard: Habilita o controle dos conectores PWM da placa-mãe.
 - motherboardBiosOnExit: Alterna os conectores PWM para o modo BIOS quando o programa é encerrado.
 - appMonitor: Ativar ou desativar a integração de aplicativos.
+- enableBatteryIntegration: Ativar ou desativar o monitoramento da bateria via uhid e UPower.
+- enableHwmon: Ativar ou desativar a integração com `uhwmon`.
 
 ### 7. Interface de Aplicativo Web Progressiva (PWA)
 A interface web suporta instalação como aplicativo web progressivo (PWA). Com um navegador suportado, isso permite que a interface apareça como um aplicativo independente.

@@ -141,6 +141,7 @@ const (
 	ProductTypeVanguard96W          = 143
 	ProductTypeClipperProMini60     = 144
 	ProductTypeK60RgbProLp          = 145
+	ProductTypeK70Rgb               = 146
 	ProductTypeKatarPro             = 201
 	ProductTypeIronClawRgb          = 202
 	ProductTypeIronClawRgbW         = 203
@@ -207,6 +208,8 @@ const (
 	ProductTypeVirtuosoWU           = 309
 	ProductTypeVirtuosoW            = 310
 	ProductTypeVoidEliteW           = 311
+	ProductTypeHS80MAXV2W           = 312
+	ProductTypeHS55W                = 313
 	ProductTypeST100                = 401
 	ProductTypeMM700                = 402
 	ProductTypeLT100                = 403
